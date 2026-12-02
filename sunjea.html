@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fce4ee">
+<title>Sunjea's Chat 💗</title>
+<style>
+:root{--pink:#e96d9e;--deep:#bd477b;--ink:#63394e}
+*{box-sizing:border-box}body{margin:0;background:#f7e8ee;font-family:Arial,system-ui,sans-serif;color:var(--ink)}
+.app{width:min(680px,100%);height:100dvh;margin:auto;background:#fff;display:flex;flex-direction:column;box-shadow:0 0 30px #9a49651a}
+.top{display:flex;align-items:center;gap:12px;padding:12px 15px;background:#f6cadd;border-bottom:1px solid #edbfd2}
+.avatar{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:#fff;font-size:22px}
+.person{font-weight:700}.online{font-size:12px;color:#795469;margin-top:3px}
+.chat{flex:1;overflow-y:auto;padding:16px 12px;background-color:#fff7fa;background-image:radial-gradient(#f1d3df .7px,transparent .7px);background-size:18px 18px;display:flex;flex-direction:column;gap:9px}
+.day{align-self:center;background:#fff;border-radius:10px;padding:6px 10px;font-size:11px;color:#94657b;box-shadow:0 1px 2px #0001}
+.bubble{max-width:82%;padding:8px 10px 5px;border-radius:13px;box-shadow:0 1px 2px #0001;overflow-wrap:anywhere;white-space:pre-wrap}
+.in{align-self:flex-start;background:#fff;border-top-left-radius:3px}.out{align-self:flex-end;background:#fce0eb;border-top-right-radius:3px}
+.sender{font-size:11px;font-weight:bold;color:#b44879;margin-bottom:3px}.body{font-size:15px;line-height:1.4}.time{font-size:10px;color:#987d8b;text-align:right;margin-top:4px}
+.compose{display:flex;align-items:flex-end;gap:8px;padding:10px;background:#f8eaf0;border-top:1px solid #eed5df}
+textarea{flex:1;resize:none;min-height:43px;max-height:110px;border:0;border-radius:22px;padding:12px 15px;font:15px Arial;outline:none}
+button{width:45px;height:45px;border:0;border-radius:50%;background:#e96d9e;color:white;font-size:20px;font-weight:bold}
+.status{font-size:11px;padding:5px 12px 9px;background:#f8eaf0;color:#855c70}
+.setup{padding:22px;line-height:1.5}.setup code{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="avatar">❤️</div>
+    <div><div class="person">Keyomii 👀♥️</div><div class="online">Our little chat · messages sync live</div></div>
+  </header>
+  <main id="chat" class="chat" aria-live="polite">
+    <div class="day">Your messages will appear here 💗</div>
+  </main>
+  <form id="form" class="compose">
+    <textarea id="message" rows="1" maxlength="1000" placeholder="Message…" required aria-label="Message"></textarea>
+    <button id="send" type="submit" aria-label="Send">➤</button>
+  </form>
+  <div id="status" class="status">Connecting to your shared chat…</div>
+</div>
+<script>
+/*
+  Firebase setup:
+  - Replace every PASTE_ value with your Firebase Web App config.
+  - Enable Realtime Database.
+  - Enable Authentication > Sign-in method > Anonymous.
+  - Use the database rules shown in the setup guide.
+*/
+const firebaseConfig = {
+  apiKey: "PASTE_YOUR_API_KEY",
+  authDomain: "PASTE_YOUR_PROJECT_ID.firebaseapp.com",
+  databaseURL: "https://PASTE_YOUR_DATABASE_NAME-default-rtdb.firebaseio.com",
+  projectId: "PASTE_YOUR_PROJECT_ID",
+  appId: "PASTE_YOUR_APP_ID"
+};
+
+// This page has a fixed identity. Do not let the visitor type another name.
+const MY_NAME = "Sunjea";
+const OTHER_NAME = "Keyomii 👀♥️";
+const MY_SIDE = "sunjea"; // keyomii or sunjea
+const CHAT_PATH = "privatePairChat/messages";
+
+(async function startChat(){
+ const chat=document.getElementById('chat'),status=document.getElementById('status');
+ const form=document.getElementById('form'),field=document.getElementById('message'),send=document.getElementById('send');
+ if(firebaseConfig.apiKey.startsWith("PASTE_")||firebaseConfig.projectId==="PASTE_YOUR_PROJECT_ID"||firebaseConfig.databaseURL.includes("PASTE_")){
+   status.textContent="Firebase setup needed. Add your Firebase Web App config to both pages.";
+   return;
+ }
+ try{
+  const [appM,dbM,authM]=await Promise.all([
+   import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+   import("https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js"),
+   import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js")
+  ]);
+  const app=appM.initializeApp(firebaseConfig);
+  const auth=authM.getAuth(app);
+  await authM.signInAnonymously(auth);
+  const db=dbM.getDatabase(app),ref=dbM.ref(db,CHAT_PATH);
+  status.textContent="Connected · live chat is ready 💗";
+  dbM.onValue(ref,snap=>{
+   const all=snap.val()||{};
+   const rows=Object.entries(all).sort((a,b)=>(a[1].createdAt||0)-(b[1].createdAt||0)).slice(-250);
+   chat.replaceChildren();
+   const day=document.createElement('div');day.className='day';day.textContent='Messages between you two 💌';chat.append(day);
+   if(!rows.length){const empty=document.createElement('div');empty.className='day';empty.textContent='Say hello to '+OTHER_NAME+' 💗';chat.append(empty);}
+   for(const [id,m] of rows){
+    const bubble=document.createElement('div');
+    bubble.className='bubble '+(m.side===MY_SIDE?'out':'in');
+    const who=document.createElement('div');who.className='sender';who.textContent=m.sender||OTHER_NAME;
+    const body=document.createElement('div');body.className='body';body.textContent=m.text||'';
+    const time=document.createElement('div');time.className='time';
+    time.textContent=m.createdAt?new Date(m.createdAt).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'';
+    bubble.append(who,body,time);chat.append(bubble);
+   }
+   chat.scrollTop=chat.scrollHeight;
+  });
+  form.addEventListener('submit',async e=>{
+   e.preventDefault();const text=field.value.trim();if(!text)return;
+   send.disabled=true;
+   try{
+    await dbM.push(ref,{sender:MY_NAME,side:MY_SIDE,text,createdAt:Date.now()});
+    field.value='';status.textContent='Sent 💗';
+   }catch(err){status.textContent='Message could not send. Check Firebase Database rules.';console.error(err);}
+   finally{send.disabled=false;field.focus();}
+  });
+  field.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();form.requestSubmit();}});
+ }catch(err){console.error(err);status.textContent='Connection error. Check Firebase config, database URL and Anonymous Authentication.';}
+})();
+</script>
+</body>
+</html>
