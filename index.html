@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffe3ef">
+<title>A Little Hug for Keyomii 💗</title>
+<style>
+:root{--pink:#ff78aa;--deep:#d94f88;--ink:#713b58;--soft:#fff7fb}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:linear-gradient(145deg,#fff2f8,#ffe0ed 55%,#fff8fb);min-height:100vh}
+main{width:min(760px,100%);margin:auto;padding:28px 16px 60px}
+.hero{text-align:center;padding:28px 12px 18px}
+.kicker{letter-spacing:.13em;text-transform:uppercase;font-size:.75rem;color:#b65c83}
+h1{font-family:Georgia,serif;font-size:clamp(2.1rem,8vw,3.5rem);line-height:1.05;margin:12px 0;color:#bd477b}
+.subtitle{max-width:520px;margin:0 auto;color:#88536d}
+.card{background:#ffffffd9;border:1px solid #ffd0e2;border-radius:24px;padding:22px;margin:18px 0;box-shadow:0 12px 35px #bd477b12}
+h2{font-family:Georgia,serif;color:#bd477b;margin:0 0 14px}
+.letter p{line-height:1.75;margin:0 0 13px}
+.sign{font-weight:700;color:#bd477b}
+button{border:0;border-radius:999px;background:linear-gradient(90deg,#ff80b1,#e95b98);color:white;font-weight:700;font-size:1rem;padding:13px 22px;cursor:pointer;box-shadow:0 7px 18px #d94f8833}
+button:disabled{opacity:.6;cursor:wait}
+.center{text-align:center}
+#hugOverlay{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 40%,#fff7fb,#ffc9df 65%,#f78bb7);display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px;overflow:hidden}
+#hugOverlay.show{display:flex;animation:fadeIn .35s ease}
+.hug-title{font-family:Georgia,serif;font-size:clamp(2rem,8vw,3.2rem);color:#a8326a;margin:15px 0}
+.hug-stage{position:relative;width:min(360px,90vw);height:240px;display:flex;align-items:center;justify-content:center}
+.person{position:absolute;font-size:clamp(5rem,22vw,7rem);filter:drop-shadow(0 8px 8px #a8326a20)}
+.person.left{left:10px;animation:leftHug 1.2s ease-in-out forwards}
+.person.right{right:10px;transform:scaleX(-1);animation:rightHug 1.2s ease-in-out forwards}
+.heart-pop{position:absolute;font-size:2.2rem;animation:pop 1.4s 1s both}
+.hug-note{font-size:1.1rem;max-width:420px;color:#843b60}
+.close-hug{margin-top:20px;background:#fff;color:#b33f76;border:1px solid #f7a6c7}
+@keyframes leftHug{0%{transform:translateX(0) rotate(-8deg)}70%,100%{transform:translateX(70px) rotate(8deg)}}
+@keyframes rightHug{0%{transform:scaleX(-1) translateX(0) rotate(-8deg)}70%,100%{transform:scaleX(-1) translateX(70px) rotate(8deg)}}
+@keyframes pop{0%{opacity:0;transform:scale(.2) translateY(25px)}60%{opacity:1;transform:scale(1.3) translateY(-10px)}100%{opacity:1;transform:scale(1) translateY(-18px)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+label{display:block;font-weight:650;margin:12px 0 6px}
+input,textarea{width:100%;border:1px solid #f3bfd3;border-radius:14px;padding:12px 14px;font:inherit;color:var(--ink);background:#fff}
+textarea{min-height:90px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
+#messages{display:flex;flex-direction:column;gap:10px;margin:16px 0}
+.chat-message{background:#fff0f6;border:1px solid #ffdae8;border-radius:16px;padding:11px 14px;overflow-wrap:anywhere}
+.chat-message .who{font-weight:750;color:#b7467c}
+.chat-message .when{font-size:.72rem;color:#a4778c;margin-left:8px}
+#status{font-size:.85rem;color:#95647c;margin-top:10px}
+.small{font-size:.8rem;color:#986c80;line-height:1.5}
+@media(max-width:520px){.form-row{grid-template-columns:1fr}.form-row button{width:100%}}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="kicker">A little reminder for you</div>
+    <h1>For my Keyomii 👀♥️</h1>
+    <p class="subtitle">A soft little corner of the internet, made just to remind you that someone is thinking of you. 💗</p>
+  </header>
+
+  <section class="card letter">
+    <h2>A message from me 🥺❤️</h2>
+    <p>Pyaari Keyomii, 🥺❤️</p>
+    <p>Kaash abhi main tumhare paas hota… tumhara khayal rakh pata, tumhe ek warm hug de pata aur tumhe bas aaram karne ke liye kehta.</p>
+    <p>Please apna dhyan rakhna. Thoda rest karna, paani peete rehna, kuch halka-phulka kha lena.</p>
+    <p>Aaj strong banne ki zarurat nahi hai. Jitna mann kare rest karo, complain karo, mood swings dikhao… main sun lunga. 😂❤️</p>
+    <p>Bas apna khayal rakhna. 🫂</p>
+    <p>I really wish I could give you a warm hug right now.</p>
+    <p class="sign">Lots of love and virtual hugs,<br>Your Sunjea ❤️</p>
+  </section>
+
+  <section class="card center">
+    <h2>Need a hug? 🫂</h2>
+    <p>Tap below and imagine I'm giving you the biggest, warmest hug.</p>
+    <button id="hugButton" type="button">Tap here for a hug 🫂</button>
+  </section>
+
+  <section class="card">
+    <h2>Our little message corner 💌</h2>
+    <p class="small">Send a message here and it will appear on both phones in real time when Firebase is connected.</p>
+    <div id="messages" aria-live="polite"><p class="small">Connecting to your little message corner…</p></div>
+    <form id="messageForm">
+      <label for="sender">Your name</label>
+      <input id="sender" maxlength="30" placeholder="Keyomii / Sunjea" required>
+      <label for="messageText">Your message</label>
+      <textarea id="messageText" maxlength="500" placeholder="Write something sweet…" required></textarea>
+      <div class="form-row">
+        <span class="small">Maximum 500 characters</span>
+        <button id="sendButton" type="submit">Send message 💗</button>
+      </div>
+    </form>
+    <p id="status">Firebase setup is required before messages can sync.</p>
+  </section>
+  <p class="center small">Made with care, just for you. 💗</p>
+</main>
+
+<div id="hugOverlay" role="dialog" aria-modal="true" aria-label="A big warm hug">
+  <div class="hug-title">A big warm hug for you! 💗</div>
+  <div class="hug-stage">
+    <div class="person left">🧸</div>
+    <div class="person right">🧸</div>
+    <div class="heart-pop">💞</div>
+  </div>
+  <p class="hug-note">Imagine we're together for a moment. I'm holding you close. Take a deep breath, meri Keyomii. 🫂</p>
+  <button class="close-hug" id="closeHug" type="button">One more smile ❤️</button>
+</div>
+
+<script>
+document.getElementById('hugButton').addEventListener('click',()=>{
+  const overlay=document.getElementById('hugOverlay');
+  overlay.classList.remove('show');
+  void overlay.offsetWidth;
+  overlay.classList.add('show');
+});
+document.getElementById('closeHug').addEventListener('click',()=>{
+  document.getElementById('hugOverlay').classList.remove('show');
+});
+
+// 1) Replace the placeholder values below with your Firebase web-app config.
+// 2) This example uses Firebase Realtime Database (not Firestore).
+const firebaseConfig = {
+  apiKey: "PASTE_YOUR_API_KEY",
+  authDomain: "PASTE_YOUR_PROJECT_ID.firebaseapp.com",
+  databaseURL: "https://PASTE_YOUR_DATABASE_NAME-default-rtdb.firebaseio.com",
+  projectId: "PASTE_YOUR_PROJECT_ID",
+  appId: "PASTE_YOUR_APP_ID"
+};
+
+(async function setupRealtimeMessages(){
+  const status=document.getElementById('status');
+  const list=document.getElementById('messages');
+  const form=document.getElementById('messageForm');
+  const sendButton=document.getElementById('sendButton');
+
+  if(firebaseConfig.apiKey.startsWith("PASTE_") ||
+     firebaseConfig.projectId==="PASTE_YOUR_PROJECT_ID" ||
+     firebaseConfig.databaseURL.includes("PASTE_")){
+    status.textContent="Not connected yet — add your Firebase project config in this file first.";
+    list.innerHTML='<p class="small">Your real-time messages will appear here after Firebase setup.</p>';
+    return;
+  }
+
+  try{
+    const appModule=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js");
+    const dbModule=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js");
+    const authModule=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js");
+    const app=appModule.initializeApp(firebaseConfig);
+    const auth=authModule.getAuth(app);
+    await authModule.signInAnonymously(auth);
+    const db=dbModule.getDatabase(app);
+    const messagesRef=dbModule.ref(db,"keyomiiMessages");
+    status.textContent="Connected 💗 Messages sync live on both devices.";
+
+    dbModule.onValue(messagesRef,(snapshot)=>{
+      const data=snapshot.val()||{};
+      const entries=Object.entries(data).sort((a,b)=>(a[1].createdAt||0)-(b[1].createdAt||0)).slice(-100);
+      list.replaceChildren();
+      if(!entries.length){
+        const empty=document.createElement('p');empty.className='small';empty.textContent="No messages yet. Be the first to leave a little note. 💌";list.appendChild(empty);return;
+      }
+      for(const [,item] of entries){
+        const bubble=document.createElement('div');bubble.className='chat-message';
+        const header=document.createElement('div');
+        const who=document.createElement('span');who.className='who';who.textContent=item.name||'Someone';
+        const when=document.createElement('span');when.className='when';
+        when.textContent=item.createdAt?new Date(item.createdAt).toLocaleString():'';
+        const body=document.createElement('div');body.textContent=item.text||'';
+        header.append(who,when);bubble.append(header,body);list.appendChild(bubble);
+      }
+      list.scrollTop=list.scrollHeight;
+    });
+
+    form.addEventListener('submit',async(event)=>{
+      event.preventDefault();
+      const name=document.getElementById('sender').value.trim();
+      const message=document.getElementById('messageText').value.trim();
+      if(!name||!message)return;
+      sendButton.disabled=true;
+      try{
+        await dbModule.push(messagesRef,{name,text:message,createdAt:Date.now()});
+        document.getElementById('messageText').value='';
+        status.textContent="Message sent 💗";
+      }catch(error){status.textContent="Couldn't send. Check your Firebase setup and database rules.";}
+      finally{sendButton.disabled=false;}
+    });
+  }catch(error){
+    console.error(error);
+    status.textContent="Firebase connection failed. Check your config, Realtime Database URL, and Anonymous Authentication setting.";
+    list.innerHTML='<p class="small">Messages could not connect yet. Please check Firebase setup.</p>';
+  }
+})();
+</script>
+</body>
+</html>
