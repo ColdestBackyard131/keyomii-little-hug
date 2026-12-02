@@ -3,50 +3,128 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fce4ee">
-<title>Keyomii's Chat 💗</title>
+<meta name="theme-color" content="#ffe7f0">
+<title>A Little Hug for Keyomii 👀♥️</title>
 <style>
-:root{--pink:#e96d9e;--deep:#bd477b;--ink:#63394e}
-*{box-sizing:border-box}body{margin:0;background:#f7e8ee;font-family:Arial,system-ui,sans-serif;color:var(--ink)}
-.app{width:min(680px,100%);height:100dvh;margin:auto;background:#fff;display:flex;flex-direction:column;box-shadow:0 0 30px #9a49651a}
-.top{display:flex;align-items:center;gap:12px;padding:12px 15px;background:#f6cadd;border-bottom:1px solid #edbfd2}
-.avatar{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:#fff;font-size:22px}
-.person{font-weight:700}.online{font-size:12px;color:#795469;margin-top:3px}
-.chat{flex:1;overflow-y:auto;padding:16px 12px;background-color:#fff7fa;background-image:radial-gradient(#f1d3df .7px,transparent .7px);background-size:18px 18px;display:flex;flex-direction:column;gap:9px}
-.day{align-self:center;background:#fff;border-radius:10px;padding:6px 10px;font-size:11px;color:#94657b;box-shadow:0 1px 2px #0001}
-.bubble{max-width:82%;padding:8px 10px 5px;border-radius:13px;box-shadow:0 1px 2px #0001;overflow-wrap:anywhere;white-space:pre-wrap}
-.in{align-self:flex-start;background:#fff;border-top-left-radius:3px}.out{align-self:flex-end;background:#fce0eb;border-top-right-radius:3px}
-.sender{font-size:11px;font-weight:bold;color:#b44879;margin-bottom:3px}.body{font-size:15px;line-height:1.4}.time{font-size:10px;color:#987d8b;text-align:right;margin-top:4px}
-.compose{display:flex;align-items:flex-end;gap:8px;padding:10px;background:#f8eaf0;border-top:1px solid #eed5df}
-textarea{flex:1;resize:none;min-height:43px;max-height:110px;border:0;border-radius:22px;padding:12px 15px;font:15px Arial;outline:none}
-button{width:45px;height:45px;border:0;border-radius:50%;background:#e96d9e;color:white;font-size:20px;font-weight:bold}
-.status{font-size:11px;padding:5px 12px 9px;background:#f8eaf0;color:#855c70}
-.setup{padding:22px;line-height:1.5}.setup code{overflow-wrap:anywhere}
+:root{--pink:#ed78a6;--deep:#bd477b;--ink:#63394e;--pale:#fff5f9}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:linear-gradient(145deg,#fff3f8,#ffe0ed 58%,#fff8fb)}
+main{width:min(720px,100%);margin:auto;padding:24px 16px 90px}
+.hero{text-align:center;padding:24px 8px 18px}
+.kicker{text-transform:uppercase;letter-spacing:.15em;font-size:.73rem;color:#a85b7d}
+h1{font:clamp(2.25rem,9vw,3.5rem)/1.08 Georgia,serif;color:var(--deep);margin:12px 0}
+.subtitle{max-width:510px;margin:auto;line-height:1.6;color:#88576e}
+.card{background:#ffffffdf;border:1px solid #ffd0e2;border-radius:24px;padding:22px;margin:16px 0;box-shadow:0 12px 35px #bd477b12}
+h2{font:1.55rem Georgia,serif;color:var(--deep);margin:0 0 16px}
+.letter p{line-height:1.8;margin:0 0 13px}
+.sign{font-weight:750;color:var(--deep)}
+.center{text-align:center}
+button{border:0;border-radius:999px;background:linear-gradient(90deg,#ff83b4,#e95b98);color:#fff;font-weight:750;font-size:1rem;padding:13px 21px;cursor:pointer;box-shadow:0 6px 16px #d94f8830}
+.hug-icon{font-size:1.1rem}
+#hugOverlay{position:fixed;inset:0;z-index:30;background:radial-gradient(circle at 50% 40%,#fff8fb,#ffc8df 65%,#f78bb7);display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px}
+#hugOverlay.show{display:flex;animation:fade .35s ease}
+.hug-title{font:clamp(2rem,8vw,3.1rem) Georgia,serif;color:#a8326a}
+.hug-stage{position:relative;width:min(360px,90vw);height:230px;display:flex;align-items:center;justify-content:center}
+.person{position:absolute;font-size:clamp(5rem,22vw,7rem);filter:drop-shadow(0 8px 8px #a8326a20)}
+.person.left{left:10px;animation:leftHug 1.2s ease-in-out forwards}
+.person.right{right:10px;transform:scaleX(-1);animation:rightHug 1.2s ease-in-out forwards}
+.heart-pop{position:absolute;font-size:2.2rem;animation:pop 1.4s 1s both}
+.hug-note{font-size:1.08rem;max-width:420px}
+.close-hug{margin-top:18px;background:white;color:#b33f76;border:1px solid #f7a6c7}
+@keyframes leftHug{0%{transform:translateX(0) rotate(-8deg)}70%,100%{transform:translateX(70px) rotate(8deg)}}
+@keyframes rightHug{0%{transform:scaleX(-1) translateX(0) rotate(-8deg)}70%,100%{transform:scaleX(-1) translateX(70px) rotate(8deg)}}
+@keyframes pop{0%{opacity:0;transform:scale(.2) translateY(25px)}60%{opacity:1;transform:scale(1.3) translateY(-10px)}100%{opacity:1;transform:scale(1) translateY(-18px)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* Floating chat launcher + WhatsApp-like chat panel */
+.chat-launcher{position:fixed;right:20px;bottom:20px;z-index:20;width:62px;height:62px;border-radius:50%;padding:0;font-size:27px;display:grid;place-items:center;border:3px solid #fff;box-shadow:0 8px 24px #9f3f6b44}
+.chat-panel{position:fixed;right:18px;bottom:94px;z-index:21;width:min(390px,calc(100vw - 24px));height:min(570px,calc(100dvh - 125px));background:#fff;border:1px solid #f0c9d9;border-radius:22px;box-shadow:0 15px 55px #74314d38;display:none;overflow:hidden;flex-direction:column}
+.chat-panel.open{display:flex;animation:fade .18s ease}
+.chat-head{display:flex;align-items:center;gap:10px;background:#f6cadd;padding:12px 14px}
+.chat-avatar{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:21px}
+.chat-head-title{font-weight:800}.chat-head-sub{font-size:11px;color:#80536a}
+.close-chat{margin-left:auto;background:transparent;color:#713b58;box-shadow:none;padding:6px 10px;font-size:23px}
+.chat-window{flex:1;overflow-y:auto;padding:13px 10px;background:#fff7fa;background-image:radial-gradient(#f1d3df .7px,transparent .7px);background-size:18px 18px;display:flex;flex-direction:column;gap:8px}
+.day-note{align-self:center;background:#fff;border-radius:10px;padding:5px 9px;font-size:11px;color:#94657b}
+.bubble{max-width:84%;padding:8px 10px 5px;border-radius:13px;box-shadow:0 1px 2px #0001;overflow-wrap:anywhere;white-space:pre-wrap}
+.bubble.incoming{align-self:flex-start;background:#fff;border-top-left-radius:3px}
+.bubble.outgoing{align-self:flex-end;background:#fce0eb;border-top-right-radius:3px}
+.sender{font-size:11px;font-weight:800;color:#b44879;margin-bottom:3px}
+.body{font-size:14px;line-height:1.4}.time{font-size:10px;color:#987d8b;text-align:right;margin-top:4px}
+.chat-compose{display:flex;align-items:flex-end;gap:7px;padding:9px;background:#f8eaf0;border-top:1px solid #eed5df}
+#messageText{flex:1;resize:none;min-height:42px;max-height:100px;border:0;border-radius:20px;padding:11px 13px;font:14px system-ui;outline:none}
+#sendButton{width:43px;height:43px;padding:0;border-radius:50%;font-size:19px}
+#status{font-size:10px;color:#855c70;padding:0 12px 8px;margin:0;background:#f8eaf0}
+@media(max-width:480px){main{padding:15px 12px 95px}.card{padding:18px}.chat-panel{right:12px;bottom:88px;height:min(560px,calc(100dvh - 110px))}.chat-launcher{right:15px;bottom:15px}}
 </style>
 </head>
 <body>
-<div class="app">
-  <header class="top">
-    <div class="avatar">👀</div>
-    <div><div class="person">Sunjea</div><div class="online">Our little chat · messages sync live</div></div>
+<main>
+  <header class="hero">
+    <div class="kicker">A little reminder for you</div>
+    <h1>For my Keyomii 👀♥️</h1>
+    <p class="subtitle">A soft little corner of the internet, made just to remind you that someone is thinking of you. 💗</p>
   </header>
-  <main id="chat" class="chat" aria-live="polite">
-    <div class="day">Your messages will appear here 💗</div>
-  </main>
-  <form id="form" class="compose">
-    <textarea id="message" rows="1" maxlength="1000" placeholder="Message…" required aria-label="Message"></textarea>
-    <button id="send" type="submit" aria-label="Send">➤</button>
+
+  <!-- The personal message stays visible on the page -->
+  <section class="card letter">
+    <h2>A message from me 🥺❤️</h2>
+    <p>Pyaari Keyomii, 🥺❤️</p>
+    <p>Kaash abhi main tumhare paas hota… tumhara khayal rakh pata, tumhe ek warm hug de pata aur tumhe bas aaram karne ke liye kehta.</p>
+    <p>Please apna dhyan rakhna. Thoda rest karna, paani peete rehna, kuch halka-phulka kha lena.</p>
+    <p>Aaj strong banne ki zarurat nahi hai. Jitna mann kare rest karo, complain karo, mood swings dikhao… main sun lunga. 😂❤️</p>
+    <p>Bas apna khayal rakhna. 🫂</p>
+    <p>I really wish I could give you a warm hug right now.</p>
+    <p class="sign">Lots of love and virtual hugs,<br>Your Sunjea ❤️</p>
+  </section>
+
+  <section class="card center">
+    <h2>A hug, just for you 🫂</h2>
+    <p>Tap below and imagine I'm giving you the biggest, warmest hug.</p>
+    <button id="hugButton" type="button"><span class="hug-icon">🫂</span> Tap here for a hug</button>
+  </section>
+  <p class="center" style="color:#986c80;font-size:.82rem">P.S. I'm just one message away. 💗</p>
+</main>
+
+<!-- Small floating message icon. Tap it to open the chat panel. -->
+<button class="chat-launcher" id="openChat" type="button" aria-label="Open messages" title="Open messages">💬</button>
+
+<section class="chat-panel" id="chatPanel" aria-label="Chat with Sunjea">
+  <header class="chat-head">
+    <div class="chat-avatar">❤️</div>
+    <div><div class="chat-head-title">Sunjea</div><div class="chat-head-sub">Our little chat · live messages</div></div>
+    <button class="close-chat" id="closeChat" type="button" aria-label="Close chat">×</button>
+  </header>
+  <div class="chat-window" id="messages" aria-live="polite">
+    <div class="day-note">Our little conversation starts here 💌</div>
+  </div>
+  <form class="chat-compose" id="messageForm">
+    <textarea id="messageText" maxlength="1000" rows="1" placeholder="Message…" required aria-label="Type a message"></textarea>
+    <button id="sendButton" type="submit" aria-label="Send message">➤</button>
   </form>
-  <div id="status" class="status">Connecting to your shared chat…</div>
+  <p id="status">Firebase setup is required before messages can sync.</p>
+</section>
+
+<div id="hugOverlay" role="dialog" aria-modal="true" aria-label="A big warm hug">
+  <div class="hug-title">A big warm hug for you! 💗</div>
+  <div class="hug-stage"><div class="person left">🧸</div><div class="person right">🧸</div><div class="heart-pop">💞</div></div>
+  <p class="hug-note">Imagine we're together for a moment. I'm holding you close. Take a deep breath, meri Keyomii. 🫂</p>
+  <button class="close-hug" id="closeHug" type="button">One more smile ❤️</button>
 </div>
+
 <script>
-/*
-  Firebase setup:
-  - Replace every PASTE_ value with your Firebase Web App config.
-  - Enable Realtime Database.
-  - Enable Authentication > Sign-in method > Anonymous.
-  - Use the database rules shown in the setup guide.
-*/
+document.getElementById('openChat').addEventListener('click',()=>{
+  document.getElementById('chatPanel').classList.add('open');
+  document.getElementById('messageText').focus();
+});
+document.getElementById('closeChat').addEventListener('click',()=>document.getElementById('chatPanel').classList.remove('open'));
+document.getElementById('hugButton').addEventListener('click',()=>{
+  const overlay=document.getElementById('hugOverlay');overlay.classList.remove('show');void overlay.offsetWidth;overlay.classList.add('show');
+});
+document.getElementById('closeHug').addEventListener('click',()=>document.getElementById('hugOverlay').classList.remove('show'));
+
+// Use the SAME Firebase Web App config as Sunjea's page.
+// This page's identity is fixed as Keyomii and shares the same chat path.
 const firebaseConfig = {
   apiKey: "PASTE_YOUR_API_KEY",
   authDomain: "PASTE_YOUR_PROJECT_ID.firebaseapp.com",
@@ -54,18 +132,15 @@ const firebaseConfig = {
   projectId: "PASTE_YOUR_PROJECT_ID",
   appId: "PASTE_YOUR_APP_ID"
 };
-
-// This page has a fixed identity. Do not let the visitor type another name.
-const MY_NAME = "Keyomii";
-const OTHER_NAME = "Sunjea";
-const MY_SIDE = "keyomii"; // keyomii or sunjea
-const CHAT_PATH = "privatePairChat/messages";
+const MY_NAME="Keyomii";
+const MY_SIDE="keyomii";
+const CHAT_PATH="privatePairChat/messages";
 
 (async function startChat(){
- const chat=document.getElementById('chat'),status=document.getElementById('status');
- const form=document.getElementById('form'),field=document.getElementById('message'),send=document.getElementById('send');
+ const chat=document.getElementById('messages'),status=document.getElementById('status');
+ const form=document.getElementById('messageForm'),field=document.getElementById('messageText'),send=document.getElementById('sendButton');
  if(firebaseConfig.apiKey.startsWith("PASTE_")||firebaseConfig.projectId==="PASTE_YOUR_PROJECT_ID"||firebaseConfig.databaseURL.includes("PASTE_")){
-   status.textContent="Firebase setup needed. Add your Firebase Web App config to both pages.";
+   status.textContent="Firebase setup needed — add the same Firebase config used in Sunjea's page.";
    return;
  }
  try{
@@ -75,23 +150,20 @@ const CHAT_PATH = "privatePairChat/messages";
    import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js")
   ]);
   const app=appM.initializeApp(firebaseConfig);
-  const auth=authM.getAuth(app);
-  await authM.signInAnonymously(auth);
+  const auth=authM.getAuth(app);await authM.signInAnonymously(auth);
   const db=dbM.getDatabase(app),ref=dbM.ref(db,CHAT_PATH);
-  status.textContent="Connected · live chat is ready 💗";
+  status.textContent="Connected · messages sync live 💗";
   dbM.onValue(ref,snap=>{
    const all=snap.val()||{};
    const rows=Object.entries(all).sort((a,b)=>(a[1].createdAt||0)-(b[1].createdAt||0)).slice(-250);
    chat.replaceChildren();
-   const day=document.createElement('div');day.className='day';day.textContent='Messages between you two 💌';chat.append(day);
-   if(!rows.length){const empty=document.createElement('div');empty.className='day';empty.textContent='Say hello to '+OTHER_NAME+' 💗';chat.append(empty);}
-   for(const [id,m] of rows){
-    const bubble=document.createElement('div');
-    bubble.className='bubble '+(m.side===MY_SIDE?'out':'in');
-    const who=document.createElement('div');who.className='sender';who.textContent=m.sender||OTHER_NAME;
+   const note=document.createElement('div');note.className='day-note';note.textContent='Messages between you two 💌';chat.append(note);
+   if(!rows.length){const empty=document.createElement('div');empty.className='day-note';empty.textContent='Send Sunjea your first message 💗';chat.append(empty);}
+   for(const [,m] of rows){
+    const bubble=document.createElement('div');bubble.className='bubble '+(m.side===MY_SIDE?'outgoing':'incoming');
+    const who=document.createElement('div');who.className='sender';who.textContent=m.sender||'Sunjea';
     const body=document.createElement('div');body.className='body';body.textContent=m.text||'';
-    const time=document.createElement('div');time.className='time';
-    time.textContent=m.createdAt?new Date(m.createdAt).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'';
+    const time=document.createElement('div');time.className='time';time.textContent=m.createdAt?new Date(m.createdAt).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'';
     bubble.append(who,body,time);chat.append(bubble);
    }
    chat.scrollTop=chat.scrollHeight;
@@ -99,14 +171,12 @@ const CHAT_PATH = "privatePairChat/messages";
   form.addEventListener('submit',async e=>{
    e.preventDefault();const text=field.value.trim();if(!text)return;
    send.disabled=true;
-   try{
-    await dbM.push(ref,{sender:MY_NAME,side:MY_SIDE,text,createdAt:Date.now()});
-    field.value='';status.textContent='Sent 💗';
-   }catch(err){status.textContent='Message could not send. Check Firebase Database rules.';console.error(err);}
+   try{await dbM.push(ref,{sender:MY_NAME,side:MY_SIDE,text,createdAt:Date.now()});field.value='';status.textContent='Sent 💗';}
+   catch(err){console.error(err);status.textContent='Could not send. Check Firebase setup and database rules.';}
    finally{send.disabled=false;field.focus();}
   });
   field.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();form.requestSubmit();}});
- }catch(err){console.error(err);status.textContent='Connection error. Check Firebase config, database URL and Anonymous Authentication.';}
+ }catch(err){console.error(err);status.textContent='Connection error. Check Firebase config, Realtime Database URL and Anonymous Authentication.';}
 })();
 </script>
 </body>
